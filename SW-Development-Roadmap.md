@@ -11,3 +11,7 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 3. Based on the On/Off button press, we start/stop a thread that runs while the emulator is powered on.
 [Commit 035c8f9](https://github.com/jamrobmartin/GameboyEmulator/commit/035c8f90fa60d2ce3254618237337eb48feb62d0)
 4. We add all of the individual components that make up a Gameboy. All of these classes are created as singletons. This is for two reasons: 1) Because there should only be one instance of each item; 2) so that each class can directly access each other. [Commit e89d29e](https://github.com/jamrobmartin/GameboyEmulator/commit/e89d29e9d4c859c085698e5b351a3090c39bde92)
+
+# CPU Setup
+1. First we have to add several registers to the CPU class. These registers can be accessed either directly, or in pairs, so some bit manipulation is required.
+2. We will be performing a lot of Byte and Word operations, so we created custom classes for these. [Commit 3616c0b](https://github.com/jamrobmartin/GameboyEmulator/commit/3616c0b27c395df4cd0e38fd1fe2c24d52ae3825)
