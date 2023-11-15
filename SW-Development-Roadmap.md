@@ -25,3 +25,9 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 2. ROM data is read from a file and stored in the Data field of the ROM class.
 3. The CPU reads ROM data to get instruction OpCodes. We display some basic info on the instruction being executed.
 [Commit 9234995](https://github.com/jamrobmartin/GameboyEmulator/commit/9234995dd1e5102b0abad77f24b407c84e630ea8)
+
+# BLARGG Test Setup
+1. BLARGG Tests are special ROMS that are used to test an Emulator. They run a series of operations, and then write the results to the serial port.
+2. We enabled the basics of IO R/W so that we can store and retrieve serial data.
+3. We added the BLARGG test Update and Display functions to the main ThreadLoop.
+[Commit 5914d29](https://github.com/jamrobmartin/GameboyEmulator/commit/5914d297ba128f09a541ce2eb5ca1ca8780eebc1)
