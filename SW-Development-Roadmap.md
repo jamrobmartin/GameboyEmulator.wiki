@@ -31,3 +31,6 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 2. We enabled the basics of IO R/W so that we can store and retrieve serial data.
 3. We added the BLARGG test Update and Display functions to the main ThreadLoop.
 [Commit 5914d29](https://github.com/jamrobmartin/GameboyEmulator/commit/5914d297ba128f09a541ce2eb5ca1ca8780eebc1)
+
+# Implementing Instructions
+1. First we create a simple table to help us visualize which Instructions we have implemented so far. Right now, nothing is implemented so the table is all red. [Commit ee8eb95](https://github.com/jamrobmartin/GameboyEmulator/commit/ee8eb95b64e1e7c3bc631ffa5a2b2e2b1d10b00f)
