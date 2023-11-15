@@ -19,3 +19,9 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 4. The Instruction Class was set up. Each time a CPU fetch occurs, it will create an instruction based on the fetched OpCode.
 5. Lastly, We will need Bus Reads and Bus Writes to access the data, so we set up the basics of this process.
 [Commit d79e6c2](https://github.com/jamrobmartin/GameboyEmulator/commit/d79e6c2b7c02d9487692abf042f4db46388c1128)
+
+# Cartridge Setup
+1. Before we can do anything else, we need ROM data to read from. We add a menu button to select a ROM.
+2. ROM data is read from a file and stored in the Data field of the ROM class.
+3. The CPU reads ROM data to get instruction OpCodes. We display some basic info on the instruction being executed.
+[Commit 9234995](https://github.com/jamrobmartin/GameboyEmulator/commit/9234995dd1e5102b0abad77f24b407c84e630ea8)
