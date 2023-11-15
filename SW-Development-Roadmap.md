@@ -15,3 +15,7 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 # CPU Setup
 1. First we have to add several registers to the CPU class. These registers can be accessed either directly, or in pairs, so some bit manipulation is required.
 2. We will be performing a lot of Byte and Word operations, so we created custom classes for these. [Commit 3616c0b](https://github.com/jamrobmartin/GameboyEmulator/commit/3616c0b27c395df4cd0e38fd1fe2c24d52ae3825)
+3. The CPU continually loops through a cycle of fetching and executing Instructions. We set up the format of this loop.
+4. The Instruction Class was set up. Each time a CPU fetch occurs, it will create an instruction based on the fetched OpCode.
+5. Lastly, We will need Bus Reads and Bus Writes to access the data, so we set up the basics of this process.
+[Commit d79e6c2](https://github.com/jamrobmartin/GameboyEmulator/commit/d79e6c2b7c02d9487692abf042f4db46388c1128)
