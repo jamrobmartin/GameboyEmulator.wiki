@@ -34,4 +34,6 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 
 # Implementing Instructions
 1. First we create a simple table to help us visualize which Instructions we have implemented so far. Right now, nothing is implemented so the table is all red. [Commit ee8eb95](https://github.com/jamrobmartin/GameboyEmulator/commit/ee8eb95b64e1e7c3bc631ffa5a2b2e2b1d10b00f)
-2. The first batch of instructions we will create are the LD instructions that load directly to/from registers. These are all in the OpCode range 0x40 - 0x7F. The only exception is 0x76, which is reserved for the HALT command. [Commit a4a9d09](https://github.com/jamrobmartin/GameboyEmulator/commit/a4a9d095a08c671c3e19b4697f521a41b3d0a8c6)
+## LD Instructions
+1. The first batch of instructions we will create are the LD instructions that load directly to/from registers. These are all in the OpCode range 0x40 - 0x7F. The only exception is 0x76, which is reserved for the HALT command. [Commit a4a9d09](https://github.com/jamrobmartin/GameboyEmulator/commit/a4a9d095a08c671c3e19b4697f521a41b3d0a8c6)
+2. The rest of the LD instructions are a little different. We create special cases for the rest of them. This includes the LDH instructions for 0xE0 and 0xF0, and the auto increment/decrement instructions for 0x22, 0x32, 0x2A, 0x3A. [Commit 4e838d](https://github.com/jamrobmartin/GameboyEmulator/commit/4e838d9702b50641d127d127537b03f02e234476)
