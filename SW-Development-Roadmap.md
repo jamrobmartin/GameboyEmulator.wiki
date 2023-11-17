@@ -45,3 +45,7 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 [Commit d6455b4](https://github.com/jamrobmartin/GameboyEmulator/commit/d6455b4952452a579d9968d3f7aebe632ef4cc87)
 
 [Note] You will notice that trying to run any of the BLARGG test ROMS will yield strange results. This is because we have not implemented all of the instructions yet.
+
+6. There were several remaining LD instructions to implement. These remaining LD instructions are considered 16 bit LD instructions. This should take care of all of the LD instructions.
+7. We also did some reformatting of the Implemented Instructions Form.
+[Commit c94477f](https://github.com/jamrobmartin/GameboyEmulator/commit/c94477f14ed86cbd486687171099171ba34b1ec4)
