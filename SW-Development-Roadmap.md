@@ -52,3 +52,5 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 
 ## 2 Byte Instructions
 We still can't get a BLARGG Test to run correctly. This is because there are several instructions that need to read the next byte as a parameter, but we haven't implemented them yet. This is causing the parameter byte to be read as if it is its own instruction, which confuses the CPU. We will focus on implementing these instructions next so that we can finally have a successful BLARGG test run.
+
+1. First up are the Jump Instructions. These instruction cause the program counter to jump to a specific location. Several of these have conditional checks so the jump will only occur if the condition is met. [Commit a669ae6](https://github.com/jamrobmartin/GameboyEmulator/commit/a669ae61d1dcee7573292b920731b74ca024074e)
