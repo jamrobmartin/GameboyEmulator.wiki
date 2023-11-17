@@ -43,3 +43,5 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 4. In support of processing these instructions, there are a handful of helpers that are needed. For starters, several of the load instructions have parameters which require you to fetch additional Bytes. We create the FetchData() method to help with this. There are also some instructions where the source or the destination of the load is a memory location. We create the InterpretInstruction() method to help with this.
 5. Lastly, now that we have the ability to load to various memory locations, we need to wire up the Read/Write calls in Cartridge, PPU, and RAM to actually store data. In PPU and RAM, we just create several Byte[] fields to store data, for now. In Cartridge, We create Byte[] for ROM and RAM, but also have to map data from the cartridge file to these fields. 
 [Commit d6455b4](https://github.com/jamrobmartin/GameboyEmulator/commit/d6455b4952452a579d9968d3f7aebe632ef4cc87)
+
+[Note] You will notice that trying to run any of the BLARGG test ROMS will yield strange results. This is because we have not implemented all of the instructions yet.
