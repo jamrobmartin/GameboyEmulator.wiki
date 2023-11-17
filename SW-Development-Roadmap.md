@@ -37,3 +37,9 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 ## LD Instructions
 1. The first batch of instructions we will create are the LD instructions that load directly to/from registers. These are all in the OpCode range 0x40 - 0x7F. The only exception is 0x76, which is reserved for the HALT command. [Commit a4a9d09](https://github.com/jamrobmartin/GameboyEmulator/commit/a4a9d095a08c671c3e19b4697f521a41b3d0a8c6)
 2. The rest of the LD instructions are a little different. We create special cases for the rest of them. This includes the LDH instructions for 0xE0 and 0xF0, and the auto increment/decrement instructions for 0x22, 0x32, 0x2A, 0x3A. [Commit 4e838d](https://github.com/jamrobmartin/GameboyEmulator/commit/4e838d9702b50641d127d127537b03f02e234476)
+
+
+3. Now that we have a few instructions parsed, we will create the first Execute Instruction calls. The first two are ExecuteInstructionLD() and ExecuteInstructionLDH().
+4. In support of processing these instructions, there are a handful of helpers that are needed. For starters, several of the load instructions have parameters which require you to fetch additional Bytes. We create the FetchData() method to help with this. There are also some instructions where the source or the destination of the load is a memory location. We create the InterpretInstruction() method to help with this.
+5. Lastly, now that we have the ability to load to various memory locations, we need to wire up the Read/Write calls in Cartridge, PPU, and RAM to actually store data. In PPU and RAM, we just create several Byte[] fields to store data, for now. In Cartridge, We create Byte[] for ROM and RAM, but also have to map data from the cartridge file to these fields. 
+[Commit d6455b4](https://github.com/jamrobmartin/GameboyEmulator/commit/d6455b4952452a579d9968d3f7aebe632ef4cc87)
