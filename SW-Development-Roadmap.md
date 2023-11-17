@@ -49,3 +49,6 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 6. There were several remaining LD instructions to implement. These remaining LD instructions are considered 16 bit LD instructions. This should take care of all of the LD instructions.
 7. We also did some reformatting of the Implemented Instructions Form.
 [Commit c94477f](https://github.com/jamrobmartin/GameboyEmulator/commit/c94477f14ed86cbd486687171099171ba34b1ec4)
+
+## 2 Byte Instructions
+We still can't get a BLARGG Test to run correctly. This is because there are several instructions that need to read the next byte as a parameter, but we haven't implemented them yet. This is causing the parameter byte to be read as if it is its own instruction, which confuses the CPU. We will focus on implementing these instructions next so that we can finally have a successful BLARGG test run.
