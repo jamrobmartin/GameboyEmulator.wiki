@@ -68,6 +68,6 @@ We still can't get a BLARGG Test to run correctly. This is because there are sev
 7. The last batch is a big one. A CB Instruction (0xCB) performs bit operations on the various registers, or the memory stored at (HL). The operation to be performed is stored in the subsequent Byte that we read in as a parameter. The various bits in that byte tell us what the operation is, and which register to perform the operation on. [Commit b5ae476](https://github.com/jamrobmartin/GameboyEmulator/commit/b5ae4764529cd0852abc8625c5d0f9e81f0b1665)
 
 ## INC/DEC Instructions
-If you run the LD R,R BLARGG test, and print out the not implemented instructions, you will see 0x1C getting called a lot. This instruction is an increment instruction that increases the value stored in the E register. We will determine which instructions to implement next as they get flagged as not implemented when trying to run a BLARGG Test. The goal for right now is to get to a point where a BLARGG Test can be completed.
+If you run the LD R,R BLARGG test, and print out the not implemented instructions, you will see 0x1C getting called a lot. This instruction is an increment instruction that increases the value stored in the E register. We will determine which instructions to implement next as they get flagged as not implemented when trying to run a BLARGG Test. The goal for right now is to get to a point where a BLARGG Test can be completed. [Commit 9338e9d](https://github.com/jamrobmartin/GameboyEmulator/commit/9338e9d92e92e8b099b24ca6c39b95e931def003)
 
 1. Stuff
