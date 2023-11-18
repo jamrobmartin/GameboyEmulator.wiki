@@ -50,7 +50,7 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 7. We also did some reformatting of the Implemented Instructions Form.
 [Commit c94477f](https://github.com/jamrobmartin/GameboyEmulator/commit/c94477f14ed86cbd486687171099171ba34b1ec4)
 
-## 2 Byte Instructions
+## 2-Byte Instructions
 We still can't get a BLARGG Test to run correctly. This is because there are several instructions that need to read the next byte as a parameter, but we haven't implemented them yet. This is causing the parameter byte to be read as if it is its own instruction, which confuses the CPU. We will focus on implementing these instructions next so that we can finally have a successful BLARGG test run.
 
 1. First up are the Jump Instructions. These instruction cause the program counter to jump to a specific location. Several of these have conditional checks so the jump will only occur if the condition is met. [Commit a669ae6](https://github.com/jamrobmartin/GameboyEmulator/commit/a669ae61d1dcee7573292b920731b74ca024074e)
@@ -66,3 +66,8 @@ We still can't get a BLARGG Test to run correctly. This is because there are sev
 6. There is a special instruction that operates on the SP. It takes the current SP position, adds a relative value from a parameter, and loads that back in to SP. [Commit 19e6b8a](https://github.com/jamrobmartin/GameboyEmulator/commit/19e6b8aa387453a9d894515224c783759b63671c)
 
 7. The last batch is a big one. A CB Instruction (0xCB) performs bit operations on the various registers, or the memory stored at (HL). The operation to be performed is stored in the subsequent Byte that we read in as a parameter. The various bits in that byte tell us what the operation is, and which register to perform the operation on. [Commit b5ae476](https://github.com/jamrobmartin/GameboyEmulator/commit/b5ae4764529cd0852abc8625c5d0f9e81f0b1665)
+
+## INC/DEC Instructions
+If you run the LD R,R BLARGG test, and print out the not implemented instructions, you will see 0x1C getting called a lot. This instruction is an increment instruction that increases the value stored in the E register. We will determine which instructions to implement next as they get flagged as not implemented when trying to run a BLARGG Test. The goal for right now is to get to a point where a BLARGG Test can be completed.
+
+1. Stuff
