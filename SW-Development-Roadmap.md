@@ -58,3 +58,5 @@ We still can't get a BLARGG Test to run correctly. This is because there are sev
 2. Next up are the Jump Relative Instructions. These are similar to the Jump instructions, except the memory location you jump to is relative to the current PC value. Similar to JP Instructions, JR Instructions also have several conditionals. [Commit c4fd430](https://github.com/jamrobmartin/GameboyEmulator/commit/c4fd43020c3eb77b208bffe2e223e181e86bbd81)
 
 3. Now we implement CALL Instructions. Call instructions are basically Jump Instructions, but you store off the current Program Counter value to the Stack so that you may return to it later. [Commit 81d6ac8](https://github.com/jamrobmartin/GameboyEmulator/commit/81d6ac843f9aebb0fbc3617459e3eeffc6428c7b)
+
+4. After the series of commands that come after a Call Instruction are completed, the Program Counter returns to where the Call was made by using a RET Instruction. The RET Instruction simply pulls two bytes off of the Stack and loads them in to PC. [Commit dae2108](https://github.com/jamrobmartin/GameboyEmulator/commit/dae2108b1dffaef93579dccb8c89dec889ad87cc)
