@@ -92,3 +92,6 @@ Finally we implement the four remaining Arithmetic and Logical Instructions: DAA
 
 ## RLCA, RRCA, RLA, RRA
 We implement a few remaining rotation/shift instructions. These are very similar to the CB Instructions we previously implemented, with a few variations specific to these four instructions. [Commit 47a9fc7](https://github.com/jamrobmartin/GameboyEmulator/commit/47a9fc71f4aa7a189b909f2756a2cd637da799a8)
+
+## ADD HL,Reg
+We implemented the remaining four ADD Instructions. These instructions are similar to previous ADD Instructions, except the result of these ADD operations get stored in HL. [Commit 0944747](https://github.com/jamrobmartin/GameboyEmulator/commit/09447472391bc9396e4ea55f85415f01c04a1fa5)
