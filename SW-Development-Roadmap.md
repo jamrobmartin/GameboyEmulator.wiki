@@ -79,3 +79,6 @@ If you run the LD R,R BLARGG test, and print out the not implemented instruction
 
 ## DI/EI
 1. We implement the Disable Interrupt and Enable Interrupt Instructions. Right now we don't actually implement the interrupts themselves so these instructions just update some Interrupt properties. [Commit 9c98b6a](https://github.com/jamrobmartin/GameboyEmulator/commit/9c98b6a8d43cca68964061df84b7d69639ee5001)
+
+## POP/PUSH
+1. We implement POP and PUSH Instructions next. POP and PUSH simply take the specified Register and either store or retrieve their value from the Stack. [Commit 24f7a73](https://github.com/jamrobmartin/GameboyEmulator/commit/24f7a7312ed0bed4d2885a92360b354ea78bec23)
