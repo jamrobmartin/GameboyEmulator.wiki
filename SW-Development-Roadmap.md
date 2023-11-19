@@ -76,3 +76,6 @@ If you run the LD R,R BLARGG test, and print out the not implemented instruction
 1. The NOP Instruction is simply a No Operation Instruction. The CPU reads the Byte, and then does nothing. The STOP command is supposed to put the Gameboy in a low power state. For right now, we will just treat it like a NOP as well. [Commit 6b20ed9](https://github.com/jamrobmartin/GameboyEmulator/commit/6b20ed993468134d70f21f039c45d9cad6dda5b1)
 
 2. We were running in to some issues where the BLARGG Tests were not correctly writing to memory. We also had an issue where flags weren't being set correctly. We fixed those bugs and now can proceed with implementing more instructions. [Commit 3fbced8](https://github.com/jamrobmartin/GameboyEmulator/commit/3fbced8274c3ecf67db09513ed78f9b0fbf8f721)
+
+## DI/EI
+1. We implement the Disable Interrupt and Enable Interrupt Instructions. Right now we don't actually implement the interrupts themselves so these instructions just update some Interrupt properties. [Commit 9c98b6a](https://github.com/jamrobmartin/GameboyEmulator/commit/9c98b6a8d43cca68964061df84b7d69639ee5001)
