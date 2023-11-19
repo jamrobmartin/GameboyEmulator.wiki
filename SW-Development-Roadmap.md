@@ -95,3 +95,6 @@ We implement a few remaining rotation/shift instructions. These are very similar
 
 ## ADD HL,Reg
 We implemented the remaining four ADD Instructions. These instructions are similar to previous ADD Instructions, except the result of these ADD operations get stored in HL. [Commit 0944747](https://github.com/jamrobmartin/GameboyEmulator/commit/09447472391bc9396e4ea55f85415f01c04a1fa5)
+
+## RST
+We implemented the RST Instructions. These Instructions are special cases of the CALL Instruction in which the destination address is prespecified. [Commit cf8b985](https://github.com/jamrobmartin/GameboyEmulator/commit/cf8b985e73052c8b33917da823e02124891e68ed)
