@@ -91,4 +91,4 @@ Finally we implement the four remaining Arithmetic and Logical Instructions: DAA
 [Note] At this point, running the BLARGG Tests will at least start to display some of the text from the serial port!
 
 ## RLCA, RRCA, RLA, RRA
-We implement a few remaining rotation/shift instructions. [Commit 47a9fc7](https://github.com/jamrobmartin/GameboyEmulator/commit/47a9fc71f4aa7a189b909f2756a2cd637da799a8)
+We implement a few remaining rotation/shift instructions. These are very similar to the CB Instructions we previously implemented, with a few variations specific to these four instructions. [Commit 47a9fc7](https://github.com/jamrobmartin/GameboyEmulator/commit/47a9fc71f4aa7a189b909f2756a2cd637da799a8)
