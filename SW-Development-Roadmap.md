@@ -103,6 +103,8 @@ We implemented the RST Instructions. These Instructions are special cases of the
 We implement the final two instructions. RETI is simply a call to RET, but we enable Interrupts first. HALT is a function that will be utilized by interrupts, but the functionality hasnt been implemented yet. For now, when we run a CPU step, we check to see if the Halted flag has been set. If it is, we do nothing on that CPU step, but set the Halted flag back to False. [Commit ef9e93c](https://github.com/jamrobmartin/GameboyEmulator/commit/ef9e93c781c2b9496b5f0aab4b69eff07b5c0bfa)
 
 # BLARGG Tests
+First we do a little clean up to make the BLARGG Output a little more readable. [Commit 1a226b8](https://github.com/jamrobmartin/GameboyEmulator/commit/1a226b8491c4696a4d28945055ed9634bf173d6d)
+
 At this point, we have attempted to implement all of the instructions. Most of the BLARGG Tests should be able to run and pass. Right now, these are the results I show when I run each of the tests:
 
 |Test #|Current Output|
