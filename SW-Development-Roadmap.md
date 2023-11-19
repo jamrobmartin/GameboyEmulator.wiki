@@ -136,14 +136,18 @@ Now when we run the BLARGG Tests, we get the following results:
 |Test #|Current Output|
 |---|---|
 |01|"01-special   Passed "|
-|02|"02-interrupts   EI  Failed #002 "|
-|03|"03-op sp,hl   Passed Failed #000 "|
-|04|"04-op r,imm  FE DE  Failed "|
-|05|"05-op rp   Passed Failed #000 "|
-|06|"06-ld r,r   Passed Failed #000 "|
-|07|"07-jr,jp,call,ret,rst   Passed Failed #000 "|
-|08|"08-misc instrs   Passed Failed #000 "|
-|09|"09-op r,r  B? B@ BA BB BC BD BF ?7 ?8 ?9 ?: ?; ?< ?> @? @@ @A @B @C @D @F  Failed "|
-|10|"10-bit ops   Passed Failed #000 "|
-|11|"11-op a,(hl)  BE @E CB 7= CB 7E CB 8= CB 8E CB 9= CB 9E CB := CB :E  Failed "|
+|02|"02-interrupts   EI  Failed #2 "|
+|03|"03-op sp,hl   Passed "|
+|04|"04-op r,imm   Passed "|
+|05|"05-op rp   Passed "|
+|06|"06-ld r,r   Passed "|
+|07|"07-jr,jp,call,ret,rst   Passed "|
+|08|"08-misc instrs   Passed "|
+|09|"09-op r,r   Passed "|
+|10|"10-bit ops   Passed "|
+|11|"11-op a,(hl)   Passed "|
+
+The only test that failed is test 02-interrupts, but that is okay because we haven't implemented interrupts yet!
+
+# Interrupts
 
