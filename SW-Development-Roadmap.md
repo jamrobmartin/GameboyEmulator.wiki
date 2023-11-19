@@ -85,3 +85,10 @@ If you run the LD R,R BLARGG test, and print out the not implemented instruction
 
 ## Arithmetic and Logical Instructions
 First we implement the register based Arithmetic and Logical Instructions. These are all of the instructions 0x80-0xBF. These are almost identical to the parameter based Arithmetic and Logical Instructions we implemented in the 2-byte Instructions section. The main difference being that the parameter we used for these instructions is a value from another Register. [Commit 9ae413c](https://github.com/jamrobmartin/GameboyEmulator/commit/9ae413c0d3cdc9e72b867e826ced3540741e3d72) 
+
+Finally we implement the four remaining Arithmetic and Logical Instructions: DAA, CPL, SCF, and CCF. [Commit 0dd4de4](https://github.com/jamrobmartin/GameboyEmulator/commit/0dd4de4837c4220009e2b69ef9c096d0a0919de3)
+
+[Note] At this point, running the BLARGG Tests will at least start to display some of the text from the serial port!
+
+## RLCA, RRCA, RLA, RRA
+We implement a few remaining rotation/shift instructions. [Commit 47a9fc7](https://github.com/jamrobmartin/GameboyEmulator/commit/47a9fc71f4aa7a189b909f2756a2cd637da799a8)
