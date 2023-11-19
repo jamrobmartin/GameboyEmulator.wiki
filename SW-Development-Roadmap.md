@@ -150,4 +150,7 @@ Now when we run the BLARGG Tests, we get the following results:
 The only test that failed is test 02-interrupts, but that is okay because we haven't implemented interrupts yet!
 
 # Interrupts
-
+1. First thing we have to do is to create the Interrupt Enable and Interrupt Flag bytes. 
+2. Then, we implement the HandleInterrupts method. This method checks to see if an interrupt is both enabled and set, and if it is, it  pushes the current PC value to the stack and loads the address of an interrupt handled to the PC. 
+3. Lastly, we make sure that Bus.Read and Bus.Write calls correctly utilize the new Interrupt Bytes. 
+[Commit 8fe5785](https://github.com/jamrobmartin/GameboyEmulator/commit/8fe5785f341e3683f8561310067f60f882c038d6)
