@@ -70,4 +70,6 @@ We still can't get a BLARGG Test to run correctly. This is because there are sev
 ## INC/DEC Instructions
 If you run the LD R,R BLARGG test, and print out the not implemented instructions, you will see 0x1C getting called a lot. This instruction is an increment instruction that increases the value stored in the E register. We will determine which instructions to implement next as they get flagged as not implemented when trying to run a BLARGG Test. The goal for right now is to get to a point where a BLARGG Test can be completed. [Commit 9338e9d](https://github.com/jamrobmartin/GameboyEmulator/commit/9338e9d92e92e8b099b24ca6c39b95e931def003)
 
-1. Stuff
+1. We implemented INC and DEC Instructions. These Instructions take a value from a register, increment or decrement it by 1, and then save it back to the register. Depending on if the register is a single register or a register pair, the condition flags may or may not be set. [Commit 7ed8055](https://github.com/jamrobmartin/GameboyEmulator/commit/7ed8055f77fe6b25de92533e083f0092faf48686)
+
+
