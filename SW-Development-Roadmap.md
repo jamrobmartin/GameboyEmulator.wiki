@@ -98,3 +98,6 @@ We implemented the remaining four ADD Instructions. These instructions are simil
 
 ## RST
 We implemented the RST Instructions. These Instructions are special cases of the CALL Instruction in which the destination address is prespecified. [Commit cf8b985](https://github.com/jamrobmartin/GameboyEmulator/commit/cf8b985e73052c8b33917da823e02124891e68ed)
+
+## HALT/RETI
+We implement the final two instructions. RETI is simply a call to RET, but we enable Interrupts first. HALT is a function that will be utilized by interrupts, but the functionality hasnt been implemented yet. For now, when we run a CPU step, we check to see if the Halted flag has been set. If it is, we do nothing on that CPU step, but set the Halted flag back to False. [Commit ef9e93c](https://github.com/jamrobmartin/GameboyEmulator/commit/ef9e93c781c2b9496b5f0aab4b69eff07b5c0bfa)
