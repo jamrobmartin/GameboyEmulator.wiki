@@ -122,3 +122,7 @@ At this point, we have attempted to implement all of the instructions. Most of t
 |11|"11-op a,(hl)  BE @E CB 7= CB 7E CB 8= CB 8E CB 9= CB 9E CB := CB :E  Failed "|
 
 As we can see, less than ideal results... Time for some debugging!
+
+1. We had some copy paste errors, and some missing Int conversions in the SBC and CP Instructions [Commit 6fe52fa](https://github.com/jamrobmartin/GameboyEmulator/commit/6fe52fa5b8b4327f4092d02d2febd73f39feef00)
+
+2.
