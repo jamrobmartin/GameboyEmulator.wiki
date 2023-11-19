@@ -72,4 +72,5 @@ If you run the LD R,R BLARGG test, and print out the not implemented instruction
 
 1. We implemented INC and DEC Instructions. These Instructions take a value from a register, increment or decrement it by 1, and then save it back to the register. Depending on if the register is a single register or a register pair, the condition flags may or may not be set. [Commit 7ed8055](https://github.com/jamrobmartin/GameboyEmulator/commit/7ed8055f77fe6b25de92533e083f0092faf48686)
 
-
+## NOP/STOP
+1. The NOP Instruction is simply a No Operation Instruction. The CPU reads the Byte, and then does nothing. The STOP command is supposed to put the Gameboy in a low power state. For right now, we will just treat it like a NOP as well. [Commit 6b20ed9](https://github.com/jamrobmartin/GameboyEmulator/commit/6b20ed993468134d70f21f039c45d9cad6dda5b1)
