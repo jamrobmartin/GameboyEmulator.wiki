@@ -101,3 +101,22 @@ We implemented the RST Instructions. These Instructions are special cases of the
 
 ## HALT/RETI
 We implement the final two instructions. RETI is simply a call to RET, but we enable Interrupts first. HALT is a function that will be utilized by interrupts, but the functionality hasnt been implemented yet. For now, when we run a CPU step, we check to see if the Halted flag has been set. If it is, we do nothing on that CPU step, but set the Halted flag back to False. [Commit ef9e93c](https://github.com/jamrobmartin/GameboyEmulator/commit/ef9e93c781c2b9496b5f0aab4b69eff07b5c0bfa)
+
+# BLARGG Tests
+At this point, we have attempted to implement all of the instructions. Most of the BLARGG Tests should be able to run and pass. Right now, these are the results I show when I run each of the tests:
+
+|Test #|Current Output|
+|---|---|
+|01|"01-special   Passed "|
+|02|"02-interrupts   EI  Failed #002 "|
+|03|"03-op sp,hl   Passed Failed #000 "|
+|04|"04-op r,imm  FE DE  Failed "|
+|05|"05-op rp   Passed Failed #000 "|
+|06|"06-ld r,r   Passed Failed #000 "|
+|07|"07-jr,jp,call,ret,rst   Passed Failed #000 "|
+|08|"08-misc instrs   Passed Failed #000 "|
+|09|"09-op r,r  B? B@ BA BB BC BD BF ?7 ?8 ?9 ?: ?; ?< ?> @? @@ @A @B @C @D @F  Failed "|
+|10|"10-bit ops   Passed Failed #000 "|
+|11|"11-op a,(hl)  BE @E CB 7= CB 7E CB 8= CB 8E CB 9= CB 9E CB := CB :E  Failed "|
+
+As we can see, less than ideal results... Time for some debugging!
