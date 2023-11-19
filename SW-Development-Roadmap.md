@@ -82,3 +82,6 @@ If you run the LD R,R BLARGG test, and print out the not implemented instruction
 
 ## POP/PUSH
 1. We implement POP and PUSH Instructions next. POP and PUSH simply take the specified Register and either store or retrieve their value from the Stack. [Commit 24f7a73](https://github.com/jamrobmartin/GameboyEmulator/commit/24f7a7312ed0bed4d2885a92360b354ea78bec23)
+
+## Arithmetic and Logical Instructions
+First we implement the register based Arithmetic and Logical Instructions. These are all of the instructions 0x80-0xBF. These are almost identical to the parameter based Arithmetic and Logical Instructions we implemented in the 2-byte Instructions section. The main difference being that the parameter we used for these instructions is a value from another Register. [Commit 6c267ae](https://github.com/jamrobmartin/GameboyEmulator/commit/6c267ae61f618960182212422dee9b13fd67dec9) 
