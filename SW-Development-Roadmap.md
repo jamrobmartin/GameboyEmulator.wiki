@@ -169,3 +169,23 @@ Now when we run the 02-Interrupts test, it tells us that Timer isnt working. Thi
 7. And lastly, we need to call DoCycles(). Remember all of those "// Cycle" comments we put in when implementing the instructions? You can now do a Find-Replace All on this comment! Just replace "// Cycle" with "Emulator.Instance.DoCycles(1)"
 [Commit 66a50ff](https://github.com/jamrobmartin/GameboyEmulator/commit/66a50ff27a188ba003ef925fa3c75833a938ab2a)
 
+Now when we run the BLARGG Tests, we get the following results:
+
+|Test #|Current Output|
+|---|---|
+|01|"01-special   Passed "|
+|02|"02-interrupts   Passed "|
+|03|"03-op sp,hl   Passed "|
+|04|"04-op r,imm   Passed "|
+|05|"05-op rp   Passed "|
+|06|"06-ld r,r   Passed "|
+|07|"07-jr,jp,call,ret,rst   Passed "|
+|08|"08-misc instrs   Passed "|
+|09|"09-op r,r   Passed "|
+|10|"10-bit ops   Passed "|
+|11|"11-op a,(hl)   Passed "|
+
+Everything Passed!!!!!!
+Now that all of the instructions are implemented, we can move on to getting some things rendered!
+
+# Graphics
