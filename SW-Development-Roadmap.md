@@ -34,6 +34,9 @@ This page documents the high level steps taken to create the Gameboy Emulator.
 
 # Implementing Instructions
 1. First we create a simple table to help us visualize which Instructions we have implemented so far. Right now, nothing is implemented so the table is all red. [Commit ee8eb95](https://github.com/jamrobmartin/GameboyEmulator/commit/ee8eb95b64e1e7c3bc631ffa5a2b2e2b1d10b00f)
+
+[Note] For the rest of the Implementing Instructions section, you will see that we include a comment "// Cycle" every now and then. This will be used later when we implement Interrupts and Timer. Right now, those comments don't do anything, but it will make you life a lot easier if you include them now instead of adding them in later.
+
 ## LD Instructions
 1. The first batch of instructions we will create are the LD instructions that load directly to/from registers. These are all in the OpCode range 0x40 - 0x7F. The only exception is 0x76, which is reserved for the HALT command. [Commit a4a9d09](https://github.com/jamrobmartin/GameboyEmulator/commit/a4a9d095a08c671c3e19b4697f521a41b3d0a8c6)
 2. The rest of the LD instructions are a little different. We create special cases for the rest of them. This includes the LDH instructions for 0xE0 and 0xF0, and the auto increment/decrement instructions for 0x22, 0x32, 0x2A, 0x3A. [Commit 4e838d](https://github.com/jamrobmartin/GameboyEmulator/commit/4e838d9702b50641d127d127537b03f02e234476)
@@ -151,6 +154,18 @@ The only test that failed is test 02-interrupts, but that is okay because we hav
 
 # Interrupts
 1. First thing we have to do is to create the Interrupt Enable and Interrupt Flag bytes. 
-2. Then, we implement the HandleInterrupts method. This method checks to see if an interrupt is both enabled and set, and if it is, it  pushes the current PC value to the stack and loads the address of an interrupt handled to the PC. 
+2. Then, we implement the HandleInterrupts method. This method checks to see if an interrupt is both enabled and set, and if it is, it  pushes the current PC value to the stack and loads the address of an interrupt handler to the PC. 
 3. Lastly, we make sure that Bus.Read and Bus.Write calls correctly utilize the new Interrupt Bytes. 
 [Commit 8fe5785](https://github.com/jamrobmartin/GameboyEmulator/commit/8fe5785f341e3683f8561310067f60f882c038d6)
+
+Now when we run the 02-Interrupts test, it tells us that Timer isnt working. This is because we haven't implemented Timer yet!
+
+4. First, we add a few fields to the Timer class. These represent the IO Bytes 0xFF04 - 0xFF07. We also make sure we update the R/W chain from Bus to IO to Timer to read and write to these new fields.
+
+5. Next we implement the Timer.Tick method. This method increases the value of DIV, and then requests the Timer interrupt if certain conditions have been met. 
+
+6. Nothing currently calls Timer.Tick so we add a method to the Emulator Class called DoCycles(). This method emulates the CPU cycles that a real CPU would go through. Each cycle contains four ticks.
+
+7. And lastly, we need to call DoCycles(). Remember all of those "// Cycle" comments we put in when implementing the instructions? You can now do a Find-Replace All on this comment! Just replace "// Cycle" with "Emulator.Instance.DoCycles(1)"
+[Commit 66a50ff](https://github.com/jamrobmartin/GameboyEmulator/commit/66a50ff27a188ba003ef925fa3c75833a938ab2a)
+
