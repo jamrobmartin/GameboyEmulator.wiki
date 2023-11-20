@@ -189,3 +189,4 @@ Everything Passed!!!!!!
 Now that all of the instructions are implemented, we can move on to getting some things rendered!
 
 # Graphics
+1. The first thing we are going to do is create a debug window that lets us view the raw tile data. There are a lot of technical factors here. Refer to the comments in the source code, and the [PanDocks Tile Data](https://gbdev.io/pandocs/Tile_Data.html) for more information. [Commit a1f6927](https://github.com/jamrobmartin/GameboyEmulator/commit/a1f69276a05e7a1e6731aae409c04397ef424aa7)
