@@ -204,6 +204,19 @@ The PPU continually switches between 4 states. One of the states pulls in data f
 
 [Note] If you run the Dr Mario ROM now, you will see that some of the sprites appear to move up and down!
 
+## Pixel Fetcher/ Pixel FIFO
+Mode 3 of the PPU State Machine is where we actually draw the pixels to the screen. The PPU utilizes a Pixel Fetcher, and a Pixel FIFO Queue to accomplish this. The PPU ultimate will merge together pixels from the Background, Window, and Objects layers. For right now, lets just get the background drawing.
+
+1. First we need to add some fields to our PPU. First we add a VideoBuffer. This is where the pixel data that gets written to the screen gets stored and read from. The PPU will write pixel data to this buffer, and the UI(LCD) will read from this buffer. Next we add some fields that will be used by the Pixel Pipeline. Lastly we add some color palettes and a method to update them. We also add some properties that will pull data out the 0xFF40 - LCDC byte. These will also be used by the Pixel Pipeline.
+
+2. Next we create a class for the Pixel FIFO. This is essentially just a FIFO Queue that holds Color data(Pixel Data). We instantiate one object of this class called BackgroundPixelFIFO.
+
+3. Next we create the Pixel Fetcher methods. These methods handle all 5 states of the Pixel Fetcher: Tile, Data0, Data1, Sleep, and Push. The Tile and Data states just pull specific Bytes out of Memory based on the various fields we implemented earlier. The push state is what actually pushes pixels into the Pixel FIFO, which are eventually written to the VideoBuffer.
+
+4. Lastly, we wire up the rendering in the main GameboyForm. We create a timer that goes off every .25 seconds and causes the main PictureBox to redraw itself. When the redraw happens, the form basically iterates over every pixel data stored in the VideoBuffer and renders it in the appropriate location. 
+[Commit 33eb0b6](https://github.com/jamrobmartin/GameboyEmulator/commit/33eb0b662e7e3dcfff5448e562340cd2e5f10ce9)
+
+We now have basic Gameboy rendering! If you run the Dr Mario ROM, you will see that it loads the main menu and then proceeds to a demo type screen where there are actual moving pixels and such. 
 
 
 ## DMA
