@@ -193,4 +193,17 @@ Now that all of the instructions are implemented, we can move on to getting some
 
 Now if we run the Tetris ROM, or the DR Mario ROM, you will see that pixels are being generated in the Debug Window. 
 
+2. Next we implement the LCD Hardware Registers. These fields store data that is used during the graphics rendering process. [Commit ee474b8](https://github.com/jamrobmartin/GameboyEmulator/commit/ee474b83d9af98e34853ae7b87343063988f0f79)
+
+## State Machine
+The PPU continually switches between 4 states. One of the states pulls in data from the Object Attribute Memory. Another state draws pixels. The other two states implement a waiting mechanism at the end of each line, and at the end of each frame, used to keep everything in sync. 
+
+1. For right now, we just implement a shell of the state machine. The state machine increments a counter and switches between each of the modes, but none of the modes do anything currently. [Commit 559a47c](https://github.com/jamrobmartin/GameboyEmulator/commit/559a47cb3362fc25444d321b1b29f3fff538bab3)
+
+2. There are several interrupts that can occur throughout the various states. We implement those now. [Commit 9332fdc](https://github.com/jamrobmartin/GameboyEmulator/commit/9332fdcc59c01747a9fda8fba86036f1908f302a)
+
+[Note] If you run the Dr Mario ROM now, you will see that some of the sprites appear to move up and down!
+
+
+
 ## DMA
