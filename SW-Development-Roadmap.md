@@ -239,7 +239,12 @@ First we want to confirm Instruction Timing. We had previously checked Instructi
 
 3. Next we add an Init Method to RAM so that we can correctly power off and power on without having to reopen the program every time. [Commit eb538c4](https://github.com/jamrobmartin/GameboyEmulator/commit/eb538c40c21875d44ef0873e11aa0b2445b9efd3)
 
+4. Now we added in the ability to keep track of Instruction Cycle Counts. Everytime that an instruction is executed, the cycle count associated with that instruction is updated in a set of three arrays. 
 
+Running each of the BLARGG Tests should run every possible instruction at least once. Running these and comparing the displayed cycle counts revealed a few inconsistencies. 
+
+5. We implemented a few bug fixes to make sure the correct cycle counts were bring used.
+[Commit 830b07a](https://github.com/jamrobmartin/GameboyEmulator/commit/830b07a93ce241c1d0b6365042ae08b2da62adc1)
 
 
 
