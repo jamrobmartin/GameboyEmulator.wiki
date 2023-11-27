@@ -237,5 +237,9 @@ First we want to confirm Instruction Timing. We had previously checked Instructi
 2. The next thing we do is standardize our language so we know if we are talking about Machine Cycles or Time Cycles. This means that all cycles are referring to M Cycles until we get to the individual DoCycles() methods. 
 [Commit 5bc37f7](https://github.com/jamrobmartin/GameboyEmulator/commit/5bc37f7f595e696104c1d8099a63a75345733935)
 
+3. Next we add an Init Method to RAM so that we can correctly power off and power on without having to reopen the program every time. [Commit eb538c4](https://github.com/jamrobmartin/GameboyEmulator/commit/eb538c40c21875d44ef0873e11aa0b2445b9efd3)
+
+
+
 
 
