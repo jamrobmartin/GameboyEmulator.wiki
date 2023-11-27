@@ -218,5 +218,8 @@ Mode 3 of the PPU State Machine is where we actually draw the pixels to the scre
 
 We now have basic Gameboy rendering! If you run the Dr Mario ROM, you will see that it loads the main menu and then proceeds to a demo type screen where there are actual moving pixels and such. 
 
-
 ## DMA
+The Gameboy utilizes a special process called Direct Memory Access to efficiently write certain data to the OAM. This process is more efficient than writing to the OAM Directly. This will become more important later when we start rendering Sprites to the screen.
+1. We implement the DMA process in the PPU. This process is triggered by a Bus Write to 0xFF46. [Commit 5bceda9](https://github.com/jamrobmartin/GameboyEmulator/commit/5bceda9e3fa2339d6512e481e77c739b62d30e89)
+
+
