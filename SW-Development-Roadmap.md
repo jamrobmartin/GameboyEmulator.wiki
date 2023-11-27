@@ -243,7 +243,7 @@ First we want to confirm Instruction Timing. We had previously checked Instructi
 
 Running each of the BLARGG Tests should run every possible instruction at least once. Running these and comparing the displayed cycle counts revealed a few inconsistencies. 
 
-5. We implemented a few bug fixes to make sure the correct cycle counts were bring used.
+5. We implemented a few bug fixes to make sure the correct cycle counts were being used.
 [Commit 830b07a](https://github.com/jamrobmartin/GameboyEmulator/commit/830b07a93ce241c1d0b6365042ae08b2da62adc1)
 
 
