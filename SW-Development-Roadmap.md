@@ -222,4 +222,20 @@ We now have basic Gameboy rendering! If you run the Dr Mario ROM, you will see t
 The Gameboy utilizes a special process called Direct Memory Access to efficiently write certain data to the OAM. This process is more efficient than writing to the OAM Directly. This will become more important later when we start rendering Sprites to the screen.
 1. We implement the DMA process in the PPU. This process is triggered by a Bus Write to 0xFF46. [Commit 5bceda9](https://github.com/jamrobmartin/GameboyEmulator/commit/5bceda9e3fa2339d6512e481e77c739b62d30e89)
 
+# More Tests
+Before proceeding anything further. It would be prudent of us to do some additional testing on the code we have already written. If there are bugs in the existing code, it will be easier to find and fix them now than to try to track them down later. 
+
+Interestingly, we must have incidentally broken something because running the BLARGG Test 02 now yields a "Halt Failed #5" Result.
+
+1. We begin by adding in a few more ROMS, adding in Header Information, and tweaking the DebugTileViewer. [Commit 969c9e7](https://github.com/jamrobmartin/GameboyEmulator/commit/969c9e7a39d741d861c0edc0fd5fc229af91f1a2)
+
+## Instruction Timing
+First we want to confirm Instruction Timing. We had previously checked Instruction Functionality, but we never checked to make sure we were applying the correct number of CPU Cycles per instruction. 
+
+1. The first thing we do is reorganize how to handle Cycles. First, rather than doing the Cycles in line as they appear, we queue them up until an Instruction is executed, and then process them all at once. 
+
+2. The next thing we do is standardize our language so we know if we are talking about Machine Cycles or Time Cycles. This means that all cycles are referring to M Cycles until we get to the individual DoCycles() methods. 
+[Commit 5bc37f7](https://github.com/jamrobmartin/GameboyEmulator/commit/5bc37f7f595e696104c1d8099a63a75345733935)
+
+
 
