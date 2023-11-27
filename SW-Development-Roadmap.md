@@ -246,5 +246,7 @@ Running each of the BLARGG Tests should run every possible instruction at least 
 5. We implemented a few bug fixes to make sure the correct cycle counts were being used.
 [Commit 830b07a](https://github.com/jamrobmartin/GameboyEmulator/commit/830b07a93ce241c1d0b6365042ae08b2da62adc1)
 
+Now we try to run the instr_timing test, but we get a "Timer doesn't work properly" error.
 
+## Timer 
 
